@@ -1,74 +1,104 @@
 import React from 'react';
-import { Card, CardContent } from './ui/card';
 import { Phone, Mail, MapPin } from 'lucide-react';
+import Reveal from './Reveal';
+import { getWhatsAppUrl } from '../lib/scroll';
 
 const Contact: React.FC = () => {
-  const getWhatsAppUrl = (number: string) => {
-    const digits = number.replace(/\D/g, '');
-    return `https://wa.me/${digits}?text=Hello`;
-  };
-
   const handleEmailClick = (email: string) => {
     window.open(`mailto:${email}`, '_self');
   };
 
-  const contactInfo = [
-    { icon: Phone, title: 'Phone', details: ['+971-545730050', '+971 55 445 6700'], subtitle: 'Available for service calls', type: 'phone' as const },
-    { icon: Mail, title: 'Email', details: ['service@meyaruae.com', 'Vidyuth@meyaruae.com'], subtitle: "We'll respond within 24 hours", type: 'email' as const },
-    { icon: MapPin, title: 'Address', details: ['Mafraq industrial area', 'Abudhabi UAE'], subtitle: 'Visit us', type: 'address' as const }
-  ];
-
   return (
-   <section id="contact" className="py-6 sm:py-8 lg:py-12 xl:py-16 bg-muted dark:bg-muted-dark">
-      <div className="container px-4 sm:px-6">
-        <div className="text-center mb-8 sm:mb-12">
-          <div className="inline-block bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium mb-4 sm:mb-6">
-            Contact Us
-          </div>
-          <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground dark:text-foreground-dark mb-4 sm:mb-6 leading-tight text-center">
-            Get In Touch
-          </h2>
-          <p className="text-sm sm:text-lg lg:text-xl text-muted-foreground dark:text-muted-foreground-dark max-w-3xl mx-auto leading-relaxed px-4 text-center">
-            Ready to get started? Contact us today for professional kitchen maintenance services
-          </p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
-          {contactInfo.map((info, index) => (
-            <Card 
-              key={index} 
-              className="text-center bg-card dark:bg-card-dark border-border dark:border-border-dark hover:shadow-lg dark:hover:shadow-dark-lg transition-all duration-300 hover:-translate-y-1"
-            >
-              <CardContent className="p-6 sm:p-8">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg">
-                  <info.icon size={24} className="sm:w-8 sm:h-8" />
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="section-shell bg-muted/50 dark:bg-muted-dark/40"
+    >
+      <div className="container">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <Reveal className="lg:col-span-5">
+            <div className="h-full rounded-3xl bg-ink text-white p-7 sm:p-9 flex flex-col justify-between min-h-[280px]">
+              <div>
+                <div className="inline-flex items-center bg-primary text-primary-foreground px-4 py-1.5 rounded-full text-xs font-semibold mb-5">
+                  Contact Us
                 </div>
-                <h3 className={`text-base sm:text-xl lg:text-2xl font-semibold text-foreground dark:text-foreground-dark mb-3 sm:mb-4 text-center`}>
-                  {info.title}
-                </h3>
-                <div className="space-y-1 mb-2">
-                  {info.details.map((detail, detailIndex) => (
-                    info.type === 'phone' ? (
-                      <a key={detailIndex} href={getWhatsAppUrl(detail)} target="_blank" rel="noopener noreferrer" className="block text-xs sm:text-base text-muted-foreground dark:text-muted-foreground-dark text-center hover:text-primary dark:hover:text-primary cursor-pointer">
-                        {detail}
-                      </a>
-                    ) : info.type === 'email' ? (
-                      <button key={detailIndex} onClick={() => handleEmailClick(detail)} className="w-full block text-xs sm:text-base text-muted-foreground dark:text-muted-foreground-dark text-center hover:text-primary dark:hover:text-primary cursor-pointer">
-                        {detail}
-                      </button>
-                    ) : (
-                      <p key={detailIndex} className={`text-xs sm:text-base text-muted-foreground dark:text-muted-foreground-dark text-center`}>
-                        {detail}
-                      </p>
-                    )
-                  ))}
-                </div>
-                <p className={`text-xs sm:text-sm text-muted-foreground dark:text-muted-foreground-dark text-center`}>
-                  {info.subtitle}
+                <h2 id="contact-heading" className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-3">
+                  Get in touch
+                </h2>
+                <p className="text-sm sm:text-base text-white/70 leading-relaxed">
+                  Ready to discuss supply, maintenance, or a service plan? Contact Meyar today — we support clients across healthcare, hospitality, and industry.
                 </p>
-              </CardContent>
-            </Card>
-          ))}
+              </div>
+              <div className="mt-8 flex items-start gap-3 text-sm text-white/75">
+                <MapPin size={18} className="text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="font-medium text-white">Visit us</p>
+                  <p>Mafraq Industrial Area</p>
+                  <p>Abu Dhabi, UAE</p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4 content-stretch">
+            <Reveal delay={80}>
+              <div className="h-full rounded-3xl border border-border dark:border-border-dark bg-card dark:bg-card-dark p-6 sm:p-7">
+                <div className="w-12 h-12 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center mb-4">
+                  <Phone size={22} aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground dark:text-foreground-dark mb-1">Phone</h3>
+                <p className="text-xs text-muted-foreground dark:text-muted-foreground-dark mb-4">
+                  Available for service and supply inquiries
+                </p>
+                <div className="space-y-2">
+                  <a
+                    href={getWhatsAppUrl('+971545730050')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-sm sm:text-base font-medium text-foreground dark:text-foreground-dark hover:text-primary transition-colors"
+                  >
+                    +971-545730050
+                  </a>
+                  <a
+                    href={getWhatsAppUrl('+971554456700')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-sm sm:text-base font-medium text-foreground dark:text-foreground-dark hover:text-primary transition-colors"
+                  >
+                    +971 55 445 6700
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={140}>
+              <div className="h-full rounded-3xl border border-border dark:border-border-dark bg-card dark:bg-card-dark p-6 sm:p-7">
+                <div className="w-12 h-12 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center mb-4">
+                  <Mail size={22} aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground dark:text-foreground-dark mb-1">Email</h3>
+                <p className="text-xs text-muted-foreground dark:text-muted-foreground-dark mb-4">
+                  We&apos;ll respond within 24 hours
+                </p>
+                <div className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => handleEmailClick('service@meyaruae.com')}
+                    className="block w-full text-left text-sm sm:text-base font-medium text-foreground dark:text-foreground-dark hover:text-primary transition-colors break-all"
+                  >
+                    service@meyaruae.com
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleEmailClick('Vidyuth@meyaruae.com')}
+                    className="block w-full text-left text-sm sm:text-base font-medium text-foreground dark:text-foreground-dark hover:text-primary transition-colors break-all"
+                  >
+                    Vidyuth@meyaruae.com
+                  </button>
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="MEYAR">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1419"/>
+      <stop offset="55%" stop-color="#1a2230"/>
+      <stop offset="100%" stop-color="#243044"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0.2" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#f8b31f" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f8b31f" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="80" r="280" fill="url(#glow)"/>
+  <circle cx="160" cy="560" r="220" fill="url(#glow)"/>
+  <text x="80" y="250" font-family="Arial Black, Helvetica, sans-serif" font-size="96" font-weight="800" fill="#f8b31f">MEYAR</text>
+  <text x="80" y="330" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#f5f7fa">Pharmaceuticals · Medical · Veterinary</text>
+  <text x="80" y="390" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#f5f7fa">Maintenance · Mining Supplies</text>
+  <text x="80" y="500" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#c5ccd6">Trusted sourcing &amp; support · Abu Dhabi, UAE</text>
+  <rect x="80" y="430" width="120" height="6" rx="3" fill="#f8b31f"/>
+</svg>

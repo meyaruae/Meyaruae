@@ -1,64 +1,58 @@
 import React from 'react';
-import { Card, CardContent } from './ui/card';
 import { UserCheck, Clock, DollarSign, Phone, Heart } from 'lucide-react';
+import Reveal from './Reveal';
 
 const promises = [
-  { icon: UserCheck, title: 'Experienced Technicians', description: 'Skilled professionals who know kitchens inside out' },
-  { icon: Clock, title: 'Fast & Reliable Service', description: 'We value your time and respond quickly' },
-  { icon: DollarSign, title: 'Affordable Pricing', description: 'Quality service that fits your budget' },
-  { icon: Phone, title: 'Availability', description: "Emergencies don't wait, and neither do we 24/7" },
-  { icon: Heart, title: 'Customer Satisfaction Guaranteed', description: "We don't stop until you're happy" }
+  { icon: UserCheck, title: 'Experienced Technicians', description: 'Skilled professionals who know commercial systems inside out' },
+  { icon: Clock, title: 'Fast & Reliable Service', description: 'We value your time and respond quickly when it matters' },
+  { icon: DollarSign, title: 'Transparent Pricing', description: 'Clear commercial terms with quality that fits your budget' },
+  { icon: Phone, title: 'Responsive Availability', description: "Emergencies don't wait — and neither do we" },
+  { icon: Heart, title: 'Satisfaction Focused', description: "We stay accountable until the job is done right" },
 ];
 
 const OurPromise: React.FC = () => {
   return (
-    <section className="py-6 sm:py-8 lg:py-12 xl:py-16 bg-muted dark:bg-muted-dark">
-      <div className="container px-4 sm:px-6">
-        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
-          <div className="inline-block bg-primary text-primary-foreground px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm font-medium mb-4 sm:mb-6 lg:mb-8">
-            Our Promise
-          </div>
-          <p className="text-sm sm:text-lg lg:text-xl text-muted-foreground dark:text-muted-foreground-dark max-w-3xl mx-auto leading-relaxed px-4 text-center">
-            We are committed to delivering excellence in every service we provide
-          </p>
-        </div>
-        
-        {/* First Row - 3 Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-10 lg:mb-12">
-          {promises.slice(0, 3).map((promise, index) => (
-            <Card key={index} className="text-center bg-card dark:bg-card-dark border-border dark:border-border-dark hover:shadow-xl dark:hover:shadow-dark-xl transition-all duration-300 hover:-translate-y-2 group">
-              <CardContent className="p-6 sm:p-8">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg group-hover:scale-110 transition-transform">
-                  <promise.icon size={24} className="sm:w-8 sm:h-8" />
-                </div>
-                <h3 className={`text-base sm:text-xl lg:text-2xl font-semibold text-foreground dark:text-foreground-dark mb-3 sm:mb-4 text-center`}>
-                  {promise.title}
-                </h3>
-                <p className={`text-xs sm:text-base lg:text-lg text-muted-foreground dark:text-muted-foreground-dark leading-relaxed text-center`}>
-                  {promise.description}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+    <section
+      id="promise"
+      aria-labelledby="promise-heading"
+      className="section-shell bg-background dark:bg-background-dark"
+    >
+      <div className="container">
+        <Reveal>
+          <header className="text-center mb-10 sm:mb-12">
+            <div className="section-eyebrow">Our Promise</div>
+            <h2 id="promise-heading" className="section-title">
+              Excellence in every engagement
+            </h2>
+            <p className="section-lead">
+              We are committed to delivering dependable service and professional support across every division.
+            </p>
+          </header>
+        </Reveal>
 
-        {/* Second Row - 2 Cards Centered */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
-          {promises.slice(3, 5).map((promise, index) => (
-            <Card key={index + 3} className="text-center bg-card dark:bg-card-dark border-border dark:border-border-dark hover:shadow-xl dark:hover:shadow-dark-xl transition-all duration-300 hover:-translate-y-2 group">
-              <CardContent className="p-6 sm:p-8">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg group-hover:scale-110 transition-transform">
-                  <promise.icon size={24} className="sm:w-8 sm:h-8" />
+        {/* Continuous horizontal timeline-style strip */}
+        <div className="relative">
+          <div
+            className="hidden md:block absolute top-8 left-[10%] right-[10%] h-px bg-border dark:bg-border-dark"
+            aria-hidden="true"
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-4">
+            {promises.map((promise, index) => (
+              <Reveal key={promise.title} delay={index * 70}>
+                <div className="relative text-center px-2">
+                  <div className="mx-auto mb-4 w-16 h-16 rounded-full border-2 border-primary bg-card dark:bg-card-dark flex items-center justify-center shadow-md relative z-10">
+                    <promise.icon size={24} className="text-primary" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base sm:text-lg font-semibold text-foreground dark:text-foreground-dark mb-2 tracking-tight">
+                    {promise.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground dark:text-muted-foreground-dark leading-relaxed">
+                    {promise.description}
+                  </p>
                 </div>
-                <h3 className={`text-base sm:text-xl lg:text-2xl font-semibold text-foreground dark:text-foreground-dark mb-3 sm:mb-4 text-center`}>
-                  {promise.title}
-                </h3>
-                <p className={`text-xs sm:text-base lg:text-lg text-muted-foreground dark:text-muted-foreground-dark leading-relaxed text-center`}>
-                  {promise.description}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,45 +1,104 @@
 import React from 'react';
-import { Card, CardContent } from './ui/card';
-import { Wrench, Calendar, Shield } from 'lucide-react';
+import { Wrench, Calendar, Shield, Check } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import Reveal from './Reveal';
+import { scrollToSection } from '../lib/scroll';
 
-const plans = [
-  { icon: Wrench, title: 'One-Time Repair', description: 'Ideal for quick fixes' },
-  { icon: Calendar, title: 'Monthly Maintenance', description: 'Regular inspections and tune-ups' },
-  { icon: Shield, title: 'Annual Contracts', description: 'Full coverage with priority support' }
+type Plan = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  featured?: boolean;
+};
+
+const PLANS: Plan[] = [
+  { icon: Wrench, title: 'One-Time Repair', description: 'Ideal for quick fixes and targeted issues' },
+  {
+    icon: Calendar,
+    title: 'Monthly Maintenance',
+    description: 'Regular inspections and tune-ups',
+    featured: true,
+  },
+  { icon: Shield, title: 'Annual Contracts', description: 'Full coverage with priority support' },
 ];
 
 const MaintenancePlans: React.FC = () => {
   return (
-    <section className="py-6 sm:py-8 lg:py-12 xl:py-16 bg-background dark:bg-background-dark">
-      <div className="container px-4 sm:px-6">
-        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
-          <div className="inline-block bg-primary text-primary-foreground px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm font-medium mb-4 sm:mb-6 lg:mb-8">
-            Maintenance Plans
-          </div>
-          <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground dark:text-foreground-dark mb-4 sm:mb-6 leading-tight text-center">
-            Maintenance Plans
-          </h2>
-          <p className="text-sm sm:text-lg lg:text-xl text-muted-foreground dark:text-muted-foreground-dark max-w-3xl mx-auto leading-relaxed px-4 text-center">
-            Our maintenance packages are designed to keep your kitchen in top shape all year round
-          </p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {plans.map((plan, index) => (
-            <Card key={index} className="text-center bg-card dark:bg-card-dark border-border dark:border-border-dark hover:shadow-lg dark:hover:shadow-dark-lg transition-all duration-300 hover:-translate-y-1 group">
-              <CardContent className="p-6 sm:p-8">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg group-hover:scale-110 transition-transform">
-                  <plan.icon size={24} className="sm:w-8 sm:h-8" />
+    <section
+      id="maintenance-plans"
+      aria-labelledby="plans-heading"
+      className="section-shell bg-muted/60 dark:bg-muted-dark/50"
+    >
+      <div className="container">
+        <Reveal>
+          <header className="text-center mb-10 sm:mb-12">
+            <div className="section-eyebrow">Maintenance Plans</div>
+            <h2 id="plans-heading" className="section-title">
+              Plans built for uptime
+            </h2>
+            <p className="section-lead">
+              Packages designed to keep commercial kitchens and critical equipment performing all year round.
+            </p>
+          </header>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-5 items-stretch max-w-5xl mx-auto">
+          {PLANS.map((plan, index) => {
+            const Icon = plan.icon;
+            return (
+              <Reveal key={plan.title} delay={index * 100}>
+                <div
+                  className={`relative h-full rounded-3xl p-6 sm:p-8 flex flex-col ${
+                    plan.featured
+                      ? 'bg-primary text-primary-foreground shadow-xl md:-translate-y-3 md:scale-[1.02]'
+                      : 'bg-card dark:bg-card-dark border border-border dark:border-border-dark'
+                  }`}
+                >
+                  {plan.featured && (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-wider bg-ink text-white px-3 py-1 rounded-full">
+                      Popular
+                    </span>
+                  )}
+                  <div
+                    className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 ${
+                      plan.featured ? 'bg-black/15' : 'bg-primary text-primary-foreground'
+                    }`}
+                  >
+                    <Icon size={24} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-2 tracking-tight">{plan.title}</h3>
+                  <p
+                    className={`text-sm leading-relaxed mb-6 flex-1 ${
+                      plan.featured ? 'text-primary-foreground/85' : 'text-muted-foreground dark:text-muted-foreground-dark'
+                    }`}
+                  >
+                    {plan.description}
+                  </p>
+                  <ul className="space-y-2 mb-6">
+                    {['Professional technicians', 'Clear scheduling', 'Quality parts & tools'].map((item) => (
+                      <li key={item} className="flex items-center gap-2 text-sm">
+                        <Check size={16} className={plan.featured ? 'opacity-90' : 'text-primary'} aria-hidden="true" />
+                        <span className={plan.featured ? 'opacity-90' : 'text-muted-foreground dark:text-muted-foreground-dark'}>
+                          {item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('booking')}
+                    className={`mt-auto w-full min-h-[44px] rounded-xl font-semibold text-sm transition-colors ${
+                      plan.featured
+                        ? 'bg-ink text-white hover:bg-ink/90'
+                        : 'bg-primary text-primary-foreground hover:bg-primary/90'
+                    }`}
+                  >
+                    Book this plan
+                  </button>
                 </div>
-                <h3 className={`text-base sm:text-xl lg:text-2xl font-semibold text-foreground dark:text-foreground-dark mb-3 sm:mb-4 text-center`}>
-                  {plan.title}
-                </h3>
-                <p className={`text-xs sm:text-base lg:text-lg text-muted-foreground dark:text-muted-foreground-dark leading-relaxed text-center`}>
-                  {plan.description}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

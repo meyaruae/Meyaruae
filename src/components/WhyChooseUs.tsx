@@ -1,75 +1,88 @@
 import React from 'react';
-import { Card, CardContent } from './ui/card';
 import { Zap, CalendarCheck, Award, ShieldCheck } from 'lucide-react';
+import Reveal from './Reveal';
 
 const reasons = [
   {
     icon: Zap,
     title: 'Rapid Response',
-    description: 'Fast repairs to minimize downtime and keep your kitchen running smoothly.',
+    description: 'Fast repairs and responsive support to minimize downtime and keep operations running smoothly.',
   },
   {
     icon: CalendarCheck,
     title: 'Preventive Care',
-    description: 'Proactive maintenance plans that extend equipment life and prevent costly breakdowns.',
+    description: 'Proactive maintenance plans that extend equipment life and help prevent costly breakdowns.',
   },
   {
     icon: Award,
     title: 'Expert Technicians',
-    description: 'Certified specialists skilled in handling all major commercial brands with professional technical precision.',
+    description: 'Certified specialists skilled across commercial systems with professional technical precision.',
   },
   {
     icon: ShieldCheck,
-    title: 'Safety Compliance',
-    description: 'Strict adherence to health and safety standards, ensuring a compliant and secure cooking environment.',
+    title: 'Compliance Focus',
+    description: 'Quality-minded sourcing and service aligned with applicable standards for safer, more reliable outcomes.',
   },
 ];
 
 const WhyChooseUs: React.FC = () => {
   return (
-    <section id="why-choose-us" className="py-6 sm:py-8 lg:py-12 xl:py-16 bg-background dark:bg-background-dark">
-      <div className="container px-4 sm:px-6">
-        {/* Why Choose Us heading */}
-        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
-          <div className="inline-block bg-primary text-primary-foreground px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm font-medium mb-4 sm:mb-6 lg:mb-8">
-            Why Choose Us?
-          </div>
-          <p className="text-sm sm:text-lg lg:text-xl text-muted-foreground dark:text-muted-foreground-dark max-w-3xl mx-auto leading-relaxed px-4 text-center">
-            Four pillars of service that set us apart
-          </p>
-        </div>
+    <section
+      id="why-choose-us"
+      aria-labelledby="why-choose-heading"
+      className="section-shell bg-ink text-white"
+    >
+      <div className="absolute inset-0 opacity-30 pointer-events-none" aria-hidden="true">
+        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-primary/40 blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-primary/20 blur-3xl" />
+      </div>
 
-        {/* Four reason cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-12 sm:mb-16 lg:mb-20">
+      <div className="container relative z-10">
+        <Reveal>
+          <header className="mb-10 sm:mb-14 max-w-2xl">
+            <div className="inline-flex items-center bg-primary text-primary-foreground px-4 py-1.5 rounded-full text-xs font-semibold mb-4">
+              Why Choose Us
+            </div>
+            <h2 id="why-choose-heading" className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 tracking-tight text-balance">
+              Four pillars that set Meyar apart
+            </h2>
+            <p className="text-sm sm:text-base text-white/70 leading-relaxed">
+              Practical strengths that support kitchens, healthcare partners, and industrial clients alike.
+            </p>
+          </header>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-10 sm:mb-12">
           {reasons.map((reason, index) => (
-            <Card
-              key={index}
-              className="text-center bg-card dark:bg-card-dark border-border dark:border-border-dark hover:shadow-xl dark:hover:shadow-dark-xl transition-all duration-300 hover:-translate-y-2 group"
-            >
-              <CardContent className="p-6 sm:p-8">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg group-hover:scale-110 transition-transform">
-                  <reason.icon size={24} className="sm:w-8 sm:h-8" />
+            <Reveal key={reason.title} delay={index * 80}>
+              <div className="group h-full rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 backdrop-blur-sm p-5 sm:p-7 transition-colors">
+                <div className="flex items-start gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                    <reason.icon size={22} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold text-primary mb-1 tracking-wider uppercase">
+                      0{index + 1}
+                    </p>
+                    <h3 className="text-lg sm:text-xl font-semibold mb-2 tracking-tight">{reason.title}</h3>
+                    <p className="text-sm text-white/65 leading-relaxed">{reason.description}</p>
+                  </div>
                 </div>
-                <h3 className="text-base sm:text-xl lg:text-2xl font-semibold text-foreground dark:text-foreground-dark mb-3 sm:mb-4 text-center">
-                  {reason.title}
-                </h3>
-                <p className="text-xs sm:text-base lg:text-lg text-muted-foreground dark:text-muted-foreground-dark leading-relaxed text-center">
-                  {reason.description}
-                </p>
-              </CardContent>
-            </Card>
+              </div>
+            </Reveal>
           ))}
         </div>
 
-        {/* Partner With Excellence */}
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-block bg-primary text-primary-foreground px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm font-medium mb-4 sm:mb-6">
-            Partner With Excellence
+        <Reveal delay={200}>
+          <div className="rounded-2xl border border-primary/40 bg-primary/10 px-6 py-7 sm:px-8 sm:py-8 text-center sm:text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+              Partner With Excellence
+            </p>
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-3xl">
+              When you choose Meyar, you gain a partner invested in reliability — clear communication, accountable delivery, and long-term operational support.
+            </p>
           </div>
-          <p className="text-sm sm:text-base lg:text-lg text-muted-foreground dark:text-muted-foreground-dark leading-relaxed">
-            When you choose Meyar, you aren't just hiring a repair service—you're gaining a trusted partner invested in your success. We take pride in our integrity, clear communication, and passion for the culinary industry.
-          </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

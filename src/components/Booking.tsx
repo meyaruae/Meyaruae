@@ -5,6 +5,7 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
 import { Calendar, CheckCircle } from 'lucide-react';
+import Reveal from './Reveal';
 
 const SERVICE_TYPE_OPTIONS = [
   // Service categories
@@ -104,79 +105,106 @@ const Booking: React.FC = memo(() => {
   }, [formData]);
 
   return (
-    <section id="booking" className="py-6 sm:py-8 lg:py-12 xl:py-16 bg-background dark:bg-background-dark">
+    <section
+      id="booking"
+      aria-labelledby="booking-heading"
+      className="section-shell bg-primary/10 dark:bg-primary/5"
+    >
       <div className="relative">
-      <div className="container px-4 sm:px-6">
-        <div className="text-center mb-8 sm:mb-12">
-          <div className="inline-block bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium mb-4 sm:mb-6">
-            Book Your Appointment
-          </div>
-          <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground dark:text-foreground-dark mb-4 sm:mb-6 leading-tight text-center text-left">
-            Book Your Appointment
-          </h2>
-          <p className="text-sm sm:text-lg lg:text-xl text-muted-foreground dark:text-muted-foreground-dark max-w-3xl mx-auto leading-relaxed px-4 text-center text-left">
-            Schedule a service call at your convenience
-          </p>
-        </div>
-        
-        <div className="max-w-2xl mx-auto">
-          <Card className="shadow-xl dark:shadow-dark-xl bg-card dark:bg-card-dark border-border dark:border-border-dark">
-            <CardHeader className="text-center p-4 sm:p-6">
-              <CardTitle className="text-lg sm:text-2xl text-foreground dark:text-foreground-dark text-left">Service Request Form</CardTitle>
+      <div className="container">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <Reveal className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <div className="section-eyebrow">Book Your Appointment</div>
+              <h2 id="booking-heading" className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground dark:text-foreground-dark mb-3 tracking-tight">
+                Book your appointment
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground dark:text-muted-foreground-dark leading-relaxed mb-6">
+                Schedule a kitchen maintenance or service call at your convenience
+              </p>
+              <ul className="space-y-3 text-sm text-muted-foreground dark:text-muted-foreground-dark">
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="text-primary shrink-0 mt-0.5" size={16} aria-hidden="true" />
+                  Fast confirmation from our team
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="text-primary shrink-0 mt-0.5" size={16} aria-hidden="true" />
+                  Flexible date and time preferences
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle className="text-primary shrink-0 mt-0.5" size={16} aria-hidden="true" />
+                  Clear service options for kitchens
+                </li>
+              </ul>
+            </div>
+          </Reveal>
+
+        <Reveal delay={120} className="lg:col-span-8">
+        <div className="max-w-2xl lg:max-w-none">
+          <Card className="shadow-xl dark:shadow-dark-xl bg-card dark:bg-card-dark border-border dark:border-border-dark rounded-3xl overflow-hidden">
+            <CardHeader className="p-5 sm:p-6 pb-2 sm:pb-3 bg-muted/40 dark:bg-muted-dark/40 border-b border-border dark:border-border-dark">
+              <CardTitle className="text-lg sm:text-xl text-foreground dark:text-foreground-dark tracking-tight">
+                Service Request Form
+              </CardTitle>
             </CardHeader>
-            <CardContent className="p-4 sm:p-6">
-              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                  <div>
-                    <Label htmlFor="fullName" className={`text-xs sm:text-base text-foreground dark:text-foreground-dark text-left`}>
+            <CardContent className="p-5 sm:p-6 pt-3">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="fullName" className="text-sm font-medium text-foreground dark:text-foreground-dark">
                       Full Name *
                     </Label>
                     <Input
                       id="fullName"
                       name="fullName"
                       type="text"
+                      autoComplete="name"
                       value={formData.fullName}
                       onChange={handleInputChange}
                       required
                       placeholder="Enter your full name"
-                      className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark h-10 sm:h-12 text-xs sm:text-base"
+                      className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark"
                     />
                   </div>
-                  <div>
-                    <Label htmlFor="email" className={`text-xs sm:text-base text-foreground dark:text-foreground-dark text-left`}>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="email" className="text-sm font-medium text-foreground dark:text-foreground-dark">
                       Email *
                     </Label>
                     <Input
                       id="email"
                       name="email"
                       type="email"
+                      autoComplete="email"
+                      inputMode="email"
                       value={formData.email}
                       onChange={handleInputChange}
                       required
                       placeholder="Enter your email"
-                      className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark h-10 sm:h-12 text-xs sm:text-base"
+                      className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark"
                     />
                   </div>
                 </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                  <div>
-                    <Label htmlFor="phone" className={`text-xs sm:text-base text-foreground dark:text-foreground-dark text-left`}>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="phone" className="text-sm font-medium text-foreground dark:text-foreground-dark">
                       Phone *
                     </Label>
                     <Input
                       id="phone"
                       name="phone"
                       type="tel"
+                      autoComplete="tel"
+                      inputMode="tel"
                       value={formData.phone}
                       onChange={handleInputChange}
                       required
                       placeholder="Enter your phone number"
-                      className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark h-10 sm:h-12 text-xs sm:text-base"
+                      className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark"
                     />
                   </div>
-                  <div>
-                    <Label htmlFor="serviceType" className={`text-xs sm:text-base text-foreground dark:text-foreground-dark text-left`}>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="serviceType" className="text-sm font-medium text-foreground dark:text-foreground-dark">
                       Service Type *
                     </Label>
                     <select
@@ -185,7 +213,7 @@ const Booking: React.FC = memo(() => {
                       value={formData.serviceType}
                       onChange={handleInputChange}
                       required
-                      className="flex h-10 sm:h-12 w-full rounded-md border border-border dark:border-border-dark bg-input dark:bg-input-dark px-3 py-2 text-xs sm:text-base text-foreground dark:text-foreground-dark ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:focus-visible:ring-ring-dark focus-visible:ring-offset-2"
+                      className="flex h-12 min-h-[48px] w-full rounded-xl border border-border dark:border-border-dark bg-input dark:bg-input-dark px-3.5 py-2 text-base text-foreground dark:text-foreground-dark ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <option value="">Select a service</option>
                       {SERVICE_TYPE_OPTIONS.map((option) => (
@@ -197,9 +225,9 @@ const Booking: React.FC = memo(() => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                  <div>
-                    <Label htmlFor="preferredDate" className={`text-xs sm:text-base text-foreground dark:text-foreground-dark text-left`}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="preferredDate" className="text-sm font-medium text-foreground dark:text-foreground-dark">
                       Preferred Date *
                     </Label>
                     <Input
@@ -209,11 +237,11 @@ const Booking: React.FC = memo(() => {
                       value={formData.preferredDate}
                       onChange={handleInputChange}
                       required
-                      className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark h-10 sm:h-12 text-xs sm:text-base"
+                      className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark"
                     />
                   </div>
-                  <div>
-                    <Label htmlFor="preferredTime" className={`text-xs sm:text-base text-foreground dark:text-foreground-dark text-left`}>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="preferredTime" className="text-sm font-medium text-foreground dark:text-foreground-dark">
                       Preferred Time *
                     </Label>
                     <Input
@@ -223,13 +251,13 @@ const Booking: React.FC = memo(() => {
                       value={formData.preferredTime}
                       onChange={handleInputChange}
                       required
-                      className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark h-10 sm:h-12 text-xs sm:text-base"
+                      className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark"
                     />
                   </div>
                 </div>
-                
-                <div>
-                  <Label htmlFor="additionalNotes" className={`text-xs sm:text-base text-foreground dark:text-foreground-dark text-left`}>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="additionalNotes" className="text-sm font-medium text-foreground dark:text-foreground-dark">
                     Additional Notes
                   </Label>
                   <Textarea
@@ -239,7 +267,7 @@ const Booking: React.FC = memo(() => {
                     onChange={handleInputChange}
                     placeholder="Please provide any additional details about your service needs..."
                     rows={4}
-                    className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark text-xs sm:text-base"
+                    className="bg-input dark:bg-input-dark border-border dark:border-border-dark text-foreground dark:text-foreground-dark text-base rounded-xl min-h-[120px]"
                   />
                 </div>
                 
@@ -285,6 +313,8 @@ const Booking: React.FC = memo(() => {
               </form>
             </CardContent>
           </Card>
+        </div>
+        </Reveal>
         </div>
       </div>
       </div>

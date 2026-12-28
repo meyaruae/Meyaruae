@@ -2,19 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global Styles */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  /* Optimize font rendering */
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Enhanced smooth scrolling */
-  scroll-padding-top: 80px;
+  scroll-padding-top: 6.5rem;
 }
 
 body {
@@ -24,87 +23,171 @@ body {
     sans-serif;
   background-color: var(--background);
   color: var(--foreground);
-  transition: background-color 0.3s ease, color 0.3s ease;
-  /* Optimize performance */
-  will-change: auto;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  /* Room for mobile action bar */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Define CSS variables for light mode */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
-  --primary: #f8b31f;
-  --primary-foreground: #000000;
-  --muted: #f5f5f5;
-  --muted-foreground: #6b7280;
-  --accent: #f8b31f;
-  --accent-foreground: #000000;
+  --background: #f5f6f8;
+  --foreground: #12161c;
+  --primary: #e8a40f;
+  --primary-foreground: #12161c;
+  --muted: #ebeff4;
+  --muted-foreground: #5a6575;
+  --accent: #e8a40f;
+  --accent-foreground: #12161c;
   --card: #ffffff;
-  --card-foreground: #000000;
-  --border: #e5e7eb;
+  --card-foreground: #12161c;
+  --border: #e2e7ee;
   --input: #ffffff;
-  --ring: #f8b31f;
-  --radius: 0.5rem;
+  --ring: #e8a40f;
+  --radius: 1rem;
+  --surface-glow: rgba(232, 164, 15, 0.1);
+  --heading: #12161c;
+  --ink: #12161c;
 }
 
-/* Define CSS variables for dark mode */
 .dark {
-  --background: #000000;
-  --foreground: #ffffff;
-  --primary: #f8b31f;
-  --primary-foreground: #000000;
-  --muted: #1a1a1a;
-  --muted-foreground: #9ca3af;
-  --accent: #f8b31f;
-  --accent-foreground: #000000;
-  --card: #111111;
-  --card-foreground: #ffffff;
-  --border: #374151;
-  --input: #1f2937;
-  --ring: #f8b31f;
+  --background: #0b0d11;
+  --foreground: #eef1f5;
+  --primary: #f0b429;
+  --primary-foreground: #12161c;
+  --muted: #151922;
+  --muted-foreground: #9aa4b5;
+  --accent: #f0b429;
+  --accent-foreground: #12161c;
+  --card: #11151d;
+  --card-foreground: #eef1f5;
+  --border: #262d3a;
+  --input: #181d27;
+  --ring: #f0b429;
+  --surface-glow: rgba(240, 180, 41, 0.08);
+  --heading: #ffffff;
+  --ink: #eef1f5;
 }
 
-/* Utility Classes */
+@layer utilities {
+  .font-display {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .section-shell {
+    @apply relative py-14 sm:py-16 lg:py-20 xl:py-24 overflow-hidden;
+  }
+
+  /* Default eyebrow — sections can override with their own badges */
+  .section-eyebrow {
+    @apply inline-flex items-center bg-primary text-primary-foreground px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide mb-4 sm:mb-6;
+  }
+
+  .section-title {
+    @apply text-[1.7rem] sm:text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-foreground dark:text-foreground-dark mb-3 sm:mb-4 leading-[1.15] tracking-tight text-balance;
+  }
+
+  .section-lead {
+    @apply text-sm sm:text-base lg:text-lg text-muted-foreground dark:text-muted-foreground-dark max-w-2xl mx-auto leading-relaxed text-pretty;
+  }
+
+  .section-band {
+    @apply absolute inset-0 pointer-events-none;
+  }
+
+  .surface-panel {
+    @apply bg-card dark:bg-card-dark border border-border dark:border-border-dark rounded-2xl shadow-sm;
+  }
+
+  .ambient-grid {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, var(--surface-glow), transparent),
+      linear-gradient(to bottom, transparent, transparent);
+  }
+
+  .ambient-dots {
+    background-image: radial-gradient(rgba(15, 20, 25, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .dark .ambient-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .safe-top {
+    padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+  }
+
+  .safe-bottom {
+    padding-bottom: max(0px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .container {
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
 }
 
 @media (min-width: 640px) {
   .container {
-    padding: 0 1.5rem;
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
   }
 }
 
 @media (min-width: 1024px) {
   .container {
-    padding: 0 2rem;
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
   }
 }
 
-/* Smooth scroll offset for sticky header */
 section {
-  scroll-margin-top: 80px;
-  /* Add smooth transitions for section visibility */
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  scroll-margin-top: 6.5rem;
 }
 
-/* Smooth scroll utility classes */
-.smooth-scroll {
-  scroll-behavior: smooth;
+/* Prevent iOS zoom on form focus */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
-.smooth-scroll-to-top {
-  scroll-behavior: smooth;
-  scroll-margin-top: 0;
-}
-
-/* Custom animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -113,74 +196,163 @@ section {
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out;
+  animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Mobile menu overlay */
-.mobile-menu-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 40;
+@keyframes softPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.75; }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 6s ease-in-out infinite;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideUpBar {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up-bar {
+  animation: slideUpBar 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+/* Scroll-triggered reveals */
+.reveal {
   opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
-.mobile-menu-overlay.active {
+.reveal-up {
+  transform: translateY(28px);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-left {
+  transform: translateX(-24px);
+}
+
+.reveal-right {
+  transform: translateX(24px);
+}
+
+.reveal-scale {
+  transform: scale(0.96);
+}
+
+.reveal-in {
   opacity: 1;
-  visibility: visible;
+  transform: none;
 }
 
-/* Performance optimizations */
-* {
-  /* Only transition properties that actually change */
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+.card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
 }
 
-/* Optimize animations */
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out;
-  /* Use GPU acceleration */
-  transform: translateZ(0);
-  will-change: transform, opacity;
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -10px rgb(15 20 25 / 0.14);
 }
 
-/* Optimize images */
+.dark .card-lift:hover {
+  box-shadow: 0 16px 32px -10px rgb(0 0 0 / 0.5);
+}
+
+.icon-pop {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .icon-pop {
+  transform: scale(1.08);
+}
+
 img {
-  /* Prevent layout shift */
+  max-width: 100%;
   height: auto;
-  /* Optimize rendering */
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
+  display: block;
 }
 
-/* Optimize scrolling performance */
-.scroll-container {
-  /* Enable hardware acceleration */
-  transform: translateZ(0);
-  -webkit-overflow-scrolling: touch;
+::selection {
+  background: rgba(248, 179, 31, 0.35);
+  color: #0f1419;
 }
 
-/* Enhanced smooth scrolling for all elements */
-* {
-  scroll-behavior: smooth;
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 1000;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: top 0.2s ease;
 }
 
-/* Optimize scroll performance */
-html, body {
-  /* Enable hardware acceleration for smooth scrolling */
-  transform: translateZ(0);
-  /* Improve scroll performance on mobile */
-  -webkit-overflow-scrolling: touch;
-  /* Prevent scroll chaining */
-  overscroll-behavior: contain;
+.skip-link:focus {
+  top: 1rem;
 }
 
-/* Ensure all elements respect dark mode */
-.dark * {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in-up,
+  .animate-soft-pulse,
+  .animate-slide-in-right,
+  .animate-slide-up-bar {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card-lift:hover {
+    transform: none;
+  }
+
+  .group:hover .icon-pop {
+    transform: none;
+  }
 }

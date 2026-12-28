@@ -1,4 +1,9 @@
+# GoDaddy / Apache: SPA routing and security
 Options -MultiViews
+Options -Indexes
 RewriteEngine On
+RewriteBase /
+# Serve existing files/dirs, otherwise index.html (for client-side routing)
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^ index.html [QSA,L]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [QSA,L]

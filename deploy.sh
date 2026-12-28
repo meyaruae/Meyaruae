@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo "🏗️  Building Kitchor Website..."
+echo "🏗️  Building Meyar Website (meyaruae.com)..."
 
 # Build the project
 npm run build
@@ -23,42 +23,44 @@ if [ $? -eq 0 ]; then
     # Create deployment instructions
     echo "📝 Creating deployment instructions..."
     cat > deployment/DEPLOYMENT_INSTRUCTIONS.txt << EOF
-KITCHOR WEBSITE DEPLOYMENT INSTRUCTIONS
-========================================
+MEYAR WEBSITE - GODADDY DEPLOYMENT (meyaruae.com)
+=================================================
 
 1. LOGIN TO YOUR GODADDY ACCOUNT
    - Go to https://godaddy.com
    - Sign in to your account
    - Navigate to "My Products" > "Web Hosting"
 
-2. ACCESS FILE MANAGER
+2. POINT DOMAIN TO HOSTING (if not already)
+   - Ensure meyaruae.com is assigned to this hosting plan
+   - In "My Products", click "DNS" for meyaruae.com and set A record to your hosting IP, or use GoDaddy's nameservers for the hosting plan
+
+3. ACCESS FILE MANAGER
    - Click "Manage" on your hosting plan
    - Open "File Manager" or "cPanel File Manager"
-   - Navigate to the "public_html" folder
+   - Navigate to the "public_html" folder (this is the root for meyaruae.com)
 
-3. UPLOAD FILES
-   - Delete all existing files in public_html (if any)
-   - Upload ALL files from this deployment folder to public_html
-   - Make sure .htaccess file is uploaded (it's hidden by default)
+4. UPLOAD FILES
+   - Delete all existing files in public_html (if any), except keep a backup if needed
+   - Upload ALL files from this deployment folder into public_html
+   - Ensure .htaccess is uploaded (enable "Show hidden files" in File Manager if needed)
 
-4. VERIFY DEPLOYMENT
-   - Visit your domain name
-   - Test all navigation links
+5. VERIFY DEPLOYMENT
+   - Visit https://meyaruae.com
+   - Test all navigation links and sections
    - Test the booking form
    - Check mobile responsiveness
 
-5. TROUBLESHOOTING
-   - If you see a blank page, check that .htaccess was uploaded
-   - If images don't load, check file permissions
-   - Contact GoDaddy support if you need help
+6. TROUBLESHOOTING
+   - Blank page: ensure .htaccess was uploaded (required for SPA)
+   - 404 on refresh: .htaccess must be in public_html
+   - Images/assets missing: upload entire build; check file permissions (644 for files, 755 for folders)
+   - SSL: in GoDaddy hosting, enable free SSL (cPanel > SSL/TLS or "SSL Certificate")
 
 TECHNICAL DETAILS:
-- Built with React + TypeScript
-- Uses Tailwind CSS v4
-- Fully responsive design
-- Optimized for production
-
-For support, contact: info@kitchor.com
+- Domain: meyaruae.com
+- Built with React + TypeScript, Tailwind CSS
+- Static build; Apache .htaccess handles routing
 EOF
     
     echo "🎉 Deployment package ready!"
